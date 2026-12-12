@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi primer bot de consultas — v3</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1>Mi primer bot de consultas</h1>
+      <p class="tagline">Versión 3 · Práctica local · Sin red</p>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- Cartela de demo -->
+    <aside class="demo-cartela" aria-labelledby="demo-titulo">
+      <h2 id="demo-titulo">Cartela de demo</h2>
+      <p>Probá con estas consultas ficticias (copiá y pegá):</p>
+      <ul>
+        <li><button type="button" class="demo-btn" data-texto="Tengo un error al iniciar sesión">Tengo un error al iniciar sesión</button></li>
+        <li><button type="button" class="demo-btn" data-texto="¿Cuál es el precio del plan anual?">¿Cuál es el precio del plan anual?</button></li>
+        <li><button type="button" class="demo-btn" data-texto="Hola, quiero saber más sobre ustedes">Hola, quiero saber más sobre ustedes</button></li>
+        <li><button type="button" class="demo-btn" data-texto="El sistema no funciona y además me interesa el descuento">El sistema no funciona y además me interesa el descuento</button></li>
+      </ul>
+    </aside>
+
+    <!-- Formulario de consulta -->
+    <section class="consulta-section" aria-labelledby="consulta-titulo">
+      <h2 id="consulta-titulo">Nueva consulta</h2>
+
+      <div class="campo">
+        <label for="consulta">Escribí tu consulta</label>
+        <textarea id="consulta" rows="4" placeholder="Escribí acá tu mensaje..." aria-describedby="ayuda-consulta"></textarea>
+        <p id="ayuda-consulta" class="ayuda">No se aceptan mensajes vacíos ni solo espacios.</p>
+      </div>
+
+      <div class="acciones">
+        <button type="button" id="enviar" class="btn btn-primario">Enviar consulta</button>
+      </div>
+
+      <div id="resultado" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div id="aviso-storage" role="alert" aria-live="assertive" class="aviso-storage oculto"></div>
+    </section>
+
+    <!-- Contadores -->
+    <section class="contadores" aria-labelledby="contadores-titulo">
+      <h2 id="contadores-titulo">Resumen</h2>
+      <ul class="lista-contadores">
+        <li><span class="etiqueta">Total</span> <strong id="cnt-total">0</strong></li>
+        <li><span class="etiqueta">Pendientes</span> <strong id="cnt-pendientes">0</strong></li>
+        <li><span class="etiqueta">Resueltos</span> <strong id="cnt-resueltos">0</strong></li>
+        <li><span class="etiqueta">Soporte</span> <strong id="cnt-soporte">0</strong></li>
+        <li><span class="etiqueta">Ventas</span> <strong id="cnt-ventas">0</strong></li>
+        <li><span class="etiqueta">General</span> <strong id="cnt-general">0</strong></li>
+      </ul>
+    </section>
+
+    <!-- Historial -->
+    <section class="historial-section" aria-labelledby="historial-titulo">
+      <h2 id="historial-titulo">Historial de consultas</h2>
+      <p class="ayuda">Ordenado de la más reciente a la más antigua. Los datos se guardan solo en este navegador.</p>
+
+      <div id="lista-historial" class="lista-historial" role="list">
+        <!-- Se completa por JS con textContent -->
+      </div>
+
+      <p id="historial-vacio" class="historial-vacio oculto">Todavía no hay consultas registradas.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Bot de práctica · Datos ficticios · localStorage local</p>
+    </div>
+  </footer>
+</body>
+</html>
